@@ -13,4 +13,17 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>. *)
 
-let version = "0.1.0-ocaml"
+module Random = Random
+module Version = Version
+module Reaction = Reaction
+module Log = Log
+module Error = Error
+module S_expr = S_expr
+module Tags = Tags
+module Query_ast = Query_ast
+module Core_types = Core_types
+module Core_utils = Core_utils
+module Mutation = Mutation
+module Registry = Registry
+module Io = Io
+module Query_eval = Query_eval

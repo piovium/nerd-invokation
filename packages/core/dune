@@ -1,0 +1,6 @@
+(library
+ (name nerd_core)
+ (public_name nerd_invokation.core)
+ (libraries nerd_invokation.typings nerd_invokation.utils containers yojson)
+ (preprocess
+  (pps ppx_deriving.show ppx_deriving.eq ppx_deriving.ord)))

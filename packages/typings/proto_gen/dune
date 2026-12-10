@@ -1,0 +1,34 @@
+(rule
+ (targets
+  enums.ml
+  action.ml
+  state.ml
+  mutation.ml
+  preview.ml
+  rpc.ml
+  notification.ml)
+ (deps
+  (:protos
+   ../../../proto/enums.proto
+   ../../../proto/action.proto
+   ../../../proto/state.proto
+   ../../../proto/mutation.proto
+   ../../../proto/preview.proto
+   ../../../proto/rpc.proto
+   ../../../proto/notification.proto))
+ (action
+  (run
+   protoc
+   --plugin=protoc-gen-ocaml=%{bin:protoc-gen-ocaml}
+   -I
+   ../../../proto
+   --ocaml_out=.
+   %{protos})))
+
+(library
+ (name nerd_typings_proto)
+ (public_name nerd_invokation.typings_proto)
+ (wrapped false)
+ (flags
+  (:standard -w -a))
+ (libraries ocaml-protoc-plugin))

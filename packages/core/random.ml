@@ -13,12 +13,19 @@
  * You should have received a copy of the GNU Affero General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>. *)
 
-let () =
-  Alcotest.run "smoke"
-    [
-      ( "bootstrap",
-        [
-          Alcotest.test_case "version" `Quick (fun () ->
-              Alcotest.(check string) "version" "0.1.0-ocaml" Nerd_smoke.version);
-        ] );
-    ]
+let a = 48271L
+let m = 2147483647L
+let () = Stdlib.Random.self_init ()
+
+(** Random integer in 0..2147483646, safe on both 32-bit and 64-bit targets. *)
+let random_seed () : int =
+  let hi = Int64.of_int (Stdlib.Random.bits ()) in
+  let lo = Int64.of_int (Stdlib.Random.bits () land 1) in
+  let raw = Int64.logor (Int64.shift_left hi 1) lo in
+  Int64.to_int (Int64.rem raw m)
+
+(** MINSTD Linear Congruential Generator using Int64 to match JS exactness
+    across platforms. *)
+let next_random (x : int) : int =
+  let x64 = Int64.of_int x in
+  Int64.to_int (Int64.rem (Int64.mul a x64) m)

@@ -1,9 +1,0 @@
-(library
- (name nerd_smoke)
- (public_name nerd_invokation.smoke)
- (modules nerd_smoke))
-
-(test
- (name smoke_test)
- (modules smoke_test)
- (libraries nerd_invokation.smoke alcotest))

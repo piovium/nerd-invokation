@@ -1,0 +1,10 @@
+(library
+ (name nerd_typings)
+ (public_name nerd_invokation.typings)
+ (libraries
+  nerd_invokation.typings_proto
+  ocaml-protoc-plugin
+  containers
+  yojson)
+ (preprocess
+  (pps ppx_deriving.show ppx_deriving.eq ppx_deriving.ord)))
