@@ -268,8 +268,8 @@ let any_entity_type_of_string = function
   | "summon" -> Some (Entity Summon)
   | _ -> None
 
-let default_variable_lower_bound = -2147483648
-let default_variable_upper_bound = 2147483647
+let default_variable_lower_bound = min_int
+let default_variable_upper_bound = max_int
 
 type variable_recreate_behavior =
   | Default

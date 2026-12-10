@@ -8,9 +8,21 @@
   alcotest
   yojson))
 
+(test
+ (name m2_test)
+ (modules m2_test)
+ (libraries
+  nerd_invokation.typings
+  nerd_invokation.utils
+  nerd_invokation.core
+  alcotest
+  qcheck-core
+  qcheck-alcotest
+  yojson))
+
 (library
  (name nerd_expect_tests)
- (modules expect_m1_test)
+ (modules expect_m1_test expect_m2_test)
  (libraries
   nerd_invokation.typings
   nerd_invokation.utils

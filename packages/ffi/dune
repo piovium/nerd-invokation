@@ -1,0 +1,25 @@
+(executable
+ (name gitcg_ffi_ocaml)
+ (modules gitcg_ffi_ocaml)
+ (modes
+  (native object))
+ (libraries
+  nerd_invokation.typings
+  nerd_invokation.utils
+  nerd_invokation.core
+  yojson))
+
+(rule
+ (targets test_ffi.exe)
+ (deps gitcg_ffi_ocaml.exe.o gitcg_ffi.c test_ffi.c include/gitcg/gitcg.h)
+ (action
+  (run
+   sh
+   -c
+   "STDLIB=$(%{bin:ocamlopt} -where); cc -I include -I \"$STDLIB\" gitcg_ffi.c test_ffi.c gitcg_ffi_ocaml.exe.o -L \"$STDLIB\" -lasmrun -lm -lpthread -o %{targets}")))
+
+(rule
+ (alias runtest)
+ (deps test_ffi.exe)
+ (action
+  (run ./test_ffi.exe)))

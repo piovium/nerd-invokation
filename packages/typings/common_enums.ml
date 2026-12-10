@@ -200,6 +200,19 @@ module Damage_type = struct
     | Piercing -> 8
     | Heal -> 9
 
+  let of_int = function
+    | 0 -> Some Physical
+    | 1 -> Some Cryo
+    | 2 -> Some Hydro
+    | 3 -> Some Pyro
+    | 4 -> Some Electro
+    | 5 -> Some Anemo
+    | 6 -> Some Geo
+    | 7 -> Some Dendro
+    | 8 -> Some Piercing
+    | 9 -> Some Heal
+    | _ -> None
+
   let to_proto : t -> Enums.DamageType.t = function
     | Physical -> DAMAGE_TYPE_PHYSICAL
     | Cryo -> DAMAGE_TYPE_CRYO

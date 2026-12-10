@@ -978,7 +978,7 @@ and ops_handle = {
     character_state ->
     ?via:skill_info ->
     ?from_reaction:bool ->
-    ?fast:bool option ->
+    ?fast:bool ->
     unit ->
     unit;
   generate_dice : Player_id.t -> Dice_type.t list -> unit;

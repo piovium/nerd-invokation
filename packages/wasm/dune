@@ -1,0 +1,11 @@
+(executable
+ (name nerd_wasm)
+ (modes wasm)
+ (libraries
+  nerd_invokation.typings
+  nerd_invokation.utils
+  nerd_invokation.core
+  js_of_ocaml
+  yojson)
+ (preprocess
+  (pps js_of_ocaml-ppx)))
