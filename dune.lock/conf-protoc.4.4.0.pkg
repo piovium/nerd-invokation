@@ -1,0 +1,37 @@
+(version 4.4.0)
+
+(build
+ (all_platforms ((action (run protoc --version)))))
+
+(depexts
+ ((protobuf-compiler libprotobuf-dev)
+  (= %{os_family} debian))
+ ((protobuf-compiler libprotobuf-dev)
+  (= %{os_family} ubuntu))
+ ((protobuf-compiler libprotobuf-devel)
+  (= %{os_distribution} mageia))
+ ((protobuf-devel protobuf-compiler)
+  (= %{os_distribution} centos))
+ ((protobuf-devel protobuf-compiler)
+  (= %{os_family} fedora))
+ ((protobuf-devel protobuf-compiler)
+  (= %{os_distribution} rhel))
+ ((protobuf-dev protobuf)
+  (= %{os_family} alpine))
+ ((protobuf)
+  (= %{os_family} arch))
+ ((protobuf-devel)
+  (or_absorb_undefined_var
+   (= %{os_family} suse)
+   (= %{os_family} opensuse)))
+ ((protobuf)
+  (= %{os} freebsd))
+ ((protobuf)
+  (and_absorb_undefined_var
+   (= %{os} macos)
+   (= %{os_distribution} homebrew)))
+ ((mingw-w64-x86_64-protobuf)
+  (and_absorb_undefined_var
+   (= %{os} win32)
+   (= %{os_distribution} msys2)
+   (= %{arch} x86_64))))

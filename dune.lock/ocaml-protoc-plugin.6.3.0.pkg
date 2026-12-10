@@ -1,0 +1,27 @@
+(version 6.3.0)
+
+(build
+ (all_platforms
+  ((action
+    (progn
+     (when %{pkg-self:dev} (run dune subst))
+     (run dune build -p %{pkg-self:name} -j %{jobs}))))))
+
+(depends
+ (all_platforms
+  (conf-protoc
+   dune
+   ocaml
+   ppx_expect
+   ppx_inline_test
+   omd
+   conf-pkg-config
+   base64
+   ptime)))
+
+(source
+ (fetch
+  (url
+   https://github.com/andersfugmann/ocaml-protoc-plugin/releases/download/6.3.0/ocaml-protoc-plugin-6.3.0.tbz)
+  (checksum
+   sha512=91cf321757377b7f743a6f86aa3e039643558fa46a78d4fc25fc32f829cb33fe43d0766ec8f9606c6e8f1c18886c04bb7d489e6e3f2807e5a6e4136c2053ecdb)))
